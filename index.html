@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpha Numeric Solutions | Advanced Nuclear Training</title>
+    <style>
+        /* ===== GLOBAL STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', Helvetica, sans-serif;
+            background: linear-gradient(135deg, #667b8d 0%, #4a6b8a 100%);
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #ffffff;
+            position: relative;
+            padding-bottom: 15px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #ffd166;
+            border-radius: 2px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HEADER WITH LARGER ALPHA SYMBOL ===== */
+        header {
+            background: linear-gradient(135deg, #1a3b5c 0%, #0f2c44 100%);
+            padding: 12px 40px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #ffd166;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-image {
+            height: 70px;  /* INCREASED from 50px to 70px */
+            width: auto;
+            border-radius: 10px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+            border: 3px solid #ffd166;
+            transition: transform 0.3s;
+        }
+
+        .logo-image:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            font-size: 26px;  /* Slightly increased to match larger logo */
+            font-weight: bold;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .logo-text span {
+            color: #ffd166;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: bold;
+            transition: all 0.3s;
+            padding: 8px 16px;
+            border-radius: 30px;
+        }
+
+        nav a:hover {
+            background: #ffd166;
+            color: #1a3b5c;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255,209,102,0.4);
+        }
+
+        /* ===== HERO - FIXED FOR FIREFOX ===== */
+        .hero {
+            min-height: 100vh;
+            height: auto;
+            padding: 130px 20px 80px;
+            background: linear-gradient(135deg, rgba(26,59,92,0.85) 0%, rgba(15,44,68,0.9) 100%), url('images/hero.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            color: #ffffff;
+            text-shadow: 2px 4px 8px rgba(0,0,0,0.4);
+            line-height: 1.2;
+            padding-top: 30px;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 35px;
+            color: #e6eef5;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero .button {
+            display: inline-block;
+            padding: 16px 45px;
+            background: #ffd166;
+            color: #1a3b5c;
+            font-weight: bold;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+            box-shadow: 0 8px 20px rgba(255,209,102,0.3);
+            border: 2px solid #ffd166;
+        }
+
+        .hero .button:hover {
+            background: #ffc233;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(255,209,102,0.5);
+            border-color: #ffffff;
+        }
+
+        /* ===== WHY CHOOSE US ===== */
+        .why-choose {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #2c4b6e 0%, #1e3b59 100%);
+        }
+
+        .badge {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .badge-item {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffd166 0%, #ffc233 100%);
+            padding: 20px 50px;
+            border-radius: 60px;
+            margin: 0 20px;
+            color: #1a3b5c;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border: 2px solid #ffffff;
+        }
+
+        .badge-item h3 {
+            margin-bottom: 5px;
+            color: #1a3b5c;
+            font-size: 1.8rem;
+        }
+
+        .badge-item p {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #3a6085 0%, #2a4a70 100%);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid #ffd166;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(255,209,102,0.3);
+            border: 2px solid #ffffff;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: #ffd166;
+            color: #1a3b5c;
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .feature-card h3 {
+            color: #ffd166;
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: #e6eef5;
+            font-size: 1rem;
+        }
+
+        /* ===== CAPABILITY CARDS ===== */
+        .capabilities {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #1e3b59 0%, #12304b 100%);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        .capability-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f9ff 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 2px solid #ffd166;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .capability-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 45px rgba(255,209,102,0.4);
+            border-color: #ffffff;
+        }
+
+        .card-image-container {
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1a3b5c;
+            border-bottom: 4px solid #ffd166;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+        }
+
+        .card-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.6s;
+            filter: contrast(1.05) brightness(1.02);
+        }
+
+        .capability-card:hover .card-image-container img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 30px;
+            flex-grow: 1;
+            background: linear-gradient(135deg, #ffffff 0%, #f5f9ff 100%);
+        }
+
+        .card-content h3 {
+            color: #1a3b5c;
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            border-left: 4px solid #ffd166;
+            padding-left: 15px;
+        }
+
+        .card-content p {
+            color: #2c4b6e;
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        /* ===== TRAINING PROGRAMS ===== */
+        .training {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #2c4b6e 0%, #1e3b59 100%);
+        }
+
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 35px;
+        }
+
+        .program-card {
+            background: linear-gradient(135deg, #3a6085 0%, #2a4a70 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            border-left: 6px solid #ffd166;
+            border: 2px solid #ffd166;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .program-header {
+            background: linear-gradient(135deg, #ffd166 0%, #ffc233 100%);
+            padding: 25px;
+            border-bottom: 2px solid #ffffff;
+        }
+
+        .program-header h3 {
+            margin: 0;
+            font-size: 1.6rem;
+            color: #1a3b5c;
+            text-shadow: 0 1px 2px rgba(255,255,255,0.3);
+        }
+
+        .program-content {
+            padding: 30px;
+        }
+
+        .program-content ul {
+            list-style: none;
+        }
+
+        .program-content li {
+            margin-bottom: 15px;
+            padding-left: 28px;
+            position: relative;
+            color: #ffffff;
+            font-size: 1.05rem;
+        }
+
+        .program-content li:before {
+            content: '✓';
+            color: #ffd166;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        /* ===== COURSE MODULES ===== */
+        .modules {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #1e3b59 0%, #12304b 100%);
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .module-card {
+            background: linear-gradient(135deg, #3a6085 0%, #2a4a70 100%);
+            padding: 30px;
+            border-radius: 20px;
+            border-bottom: 4px solid #ffd166;
+            border: 2px solid #ffd166;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .module-card h4 {
+            color: #ffd166;
+            font-size: 1.3rem;
+            border-bottom: 2px solid #ffd166;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .module-card ul {
+            list-style: none;
+        }
+
+        .module-card li {
+            margin-bottom: 12px;
+            padding-left: 22px;
+            position: relative;
+            color: #ffffff;
+        }
+
+        .module-card li:before {
+            content: '→';
+            color: #ffd166;
+            font-size: 1.2rem;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* ===== PRA SECTION ===== */
+        .pra {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #2c4b6e 0%, #1e3b59 100%);
+        }
+
+        .pra-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .pra-content {
+            background: linear-gradient(135deg, #3a6085 0%, #2a4a70 100%);
+            padding: 45px;
+            border-radius: 20px;
+            border: 2px solid #ffd166;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .pra-content h3 {
+            color: #ffd166;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            border-left: 5px solid #ffd166;
+            padding-left: 20px;
+        }
+
+        .pra-list {
+            list-style: none;
+        }
+
+        .pra-list li {
+            margin-bottom: 18px;
+            padding-left: 35px;
+            position: relative;
+            color: #ffffff;
+            font-size: 1.1rem;
+        }
+
+        .pra-list li:before {
+            content: '⚛️';
+            position: absolute;
+            left: 0;
+            font-size: 1.3rem;
+        }
+
+        /* ===== AUDIENCE ===== */
+        .audience {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #1e3b59 0%, #12304b 100%);
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .audience-item {
+            background: linear-gradient(135deg, #3a6085 0%, #2a4a70 100%);
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 20px;
+            border: 2px solid #ffd166;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .audience-item:hover {
+            border-color: #ffffff;
+            transform: translateY(-10px);
+            box-shadow: 0 20px 30px rgba(255,209,102,0.3);
+        }
+
+        .audience-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: #ffd166;
+            color: #1a3b5c;
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+
+        .audience-item h4 {
+            color: #ffd166;
+            font-size: 1.2rem;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #2c4b6e 0%, #1e3b59 100%);
+        }
+
+        .contact-info {
+            max-width: 700px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #3a6085 0%, #2a4a70 100%);
+            padding: 60px;
+            border-radius: 30px;
+            border: 3px solid #ffd166;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .contact-info p {
+            font-size: 1.3rem;
+            margin: 20px 0;
+            color: #ffffff;
+        }
+
+        .contact-info .email, .contact-info .web {
+            color: #ffd166;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        /* ===== BOTTOM BRAND SECTION ===== */
+        .bottom-brand {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #0a1f30 0%, #051525 100%);
+            border-top: 4px solid #ffd166;
+        }
+
+        .bottom-brand img {
+            max-width: 400px;
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border: 3px solid #ffd166;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #030c14;
+            color: #b0c9e0;
+            font-size: 0.95rem;
+            border-top: 1px solid #ffd166;
+        }
+
+        /* ===== FIREFOX-SPECIFIC FIXES ===== */
+        @-moz-document url-prefix() {
+            .hero {
+                padding-top: 150px;
+                padding-bottom: 100px;
+            }
+            
+            .hero h1 {
+                padding-top: 40px;
+                margin-top: 20px;
+            }
+            
+            .card-image-container img {
+                image-rendering: crisp-edges;
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .features-grid,
+            .cards-grid,
+            .program-grid,
+            .module-grid,
+            .audience-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .pra-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .logo-image {
+                height: 60px; /* Slightly smaller on tablet but still large */
+            }
+        }
+
+        @media (max-width: 600px) {
+            .features-grid,
+            .cards-grid,
+            .program-grid,
+            .module-grid,
+            .audience-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+            
+            .logo-container {
+                margin-bottom: 5px;
+            }
+            
+            .logo-image {
+                height: 55px; /* Still larger than original on mobile */
+            }
+            
+            nav a {
+                margin: 0 8px;
+                padding: 6px 12px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+                padding-top: 50px;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .badge-item {
+                display: block;
+                margin: 10px auto;
+                max-width: 300px;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        html {
+            scroll-padding-top: 100px;
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-container">
+        <!-- LARGER ALPHA SYMBOL at top left (70px height) -->
+        <img src="images/alpha.jpg" alt="Alpha Numeric Solutions" class="logo-image">
+        <div class="logo-text">Alpha <span>Numeric</span> Solutions</div>
+    </div>
+    <nav>
+        <a href="#why">Why Us</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#training">Training</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO WITH FIREFOX FIXES APPLIED -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Advanced Reactor Engineering & Licensing Training Programs</h1>
+        <p>Join the Nuclear Renaissance with world-class training in SMR technologies, regulatory compliance, and PRA</p>
+        <a href="#contact" class="button">Enroll Now</a>
+    </div>
+</section>
+
+<section id="why" class="why-choose">
+    <div class="container">
+        <h2>Why Choose Us?</h2>
+        
+        <div class="badge">
+            <div class="badge-item">
+                <h3>Accreditation: A</h3>
+                <p>Professional Teacher • Trusted Education</p>
+            </div>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📋</div>
+                <h3>NRC Review Expectations</h3>
+                <p>Comprehensive coverage of regulatory requirements and expectations</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Audit & Inspection</h3>
+                <p>Complete preparedness for regulatory audits and inspections</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚠️</div>
+                <h3>FOAK Risk Reduction</h3>
+                <p>First-of-a-kind deployment risk mitigation strategies</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CAPABILITY CARDS WITH ALL THREE IMAGES -->
+<section id="capabilities" class="capabilities">
+    <div class="container">
+        <h2>⚙️ Innovation Capabilities</h2>
+        <div class="cards-grid">
+            
+            <!-- Card 1: SMR Strategy with smr.jpg -->
+            <div class="capability-card">
+                <div class="card-image-container">
+                    <img src="images/smr.jpg" alt="SMR Strategy">
+                </div>
+                <div class="card-content">
+                    <h3>SMR Deployment Strategy</h3>
+                    <p>Licensing pathway development, commercialization modeling, and regulatory integration support for advanced reactors.</p>
+                </div>
+            </div>
+            
+            <!-- Card 2: Regulatory Advisory with regulatory.jpg -->
+            <div class="capability-card">
+                <div class="card-image-container">
+                    <img src="images/regulatory.jpg" alt="Regulatory Advisory">
+                </div>
+                <div class="card-content">
+                    <h3>Regulatory & Policy Advisory</h3>
+                    <p>Structured alignment with nuclear regulators and deployment readiness across global jurisdictions.</p>
+                </div>
+            </div>
+            
+            <!-- Card 3: Advanced R&D with rnd.jpg -->
+            <div class="capability-card">
+                <div class="card-image-container">
+                    <img src="images/rnd.jpg" alt="Advanced R&D">
+                </div>
+                <div class="card-content">
+                    <h3>Advanced Reactor R&D</h3>
+                    <p>Technology roadmap development and integration of next-generation nuclear innovation platforms.</p>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<section id="training" class="training">
+    <div class="container">
+        <h2>Advanced Reactor Licensing & Engineering Training Programs</h2>
+        
+        <div class="program-grid">
+            <div class="program-card">
+                <div class="program-header">
+                    <h3>10 CFR 50 – Two-Step Licensing</h3>
+                </div>
+                <div class="program-content">
+                    <ul>
+                        <li>Construction Permit requirements</li>
+                        <li>Final Safety Analysis Report (FSAR) development</li>
+                        <li>Technical Specifications framework</li>
+                        <li>NRC Requests for Additional Information (RAI) management</li>
+                        <li>Transition strategies to operating license</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="program-card">
+                <div class="program-header">
+                    <h3>10 CFR 52 – One-Step Combined License</h3>
+                </div>
+                <div class="program-content">
+                    <ul>
+                        <li>Combined License Application (COLA) structure</li>
+                        <li>Design Certification Rule integration</li>
+                        <li>Inspections, Tests, Analyses & Acceptance Criteria (ITAAC)</li>
+                        <li>Closure verification strategies</li>
+                        <li>Design control document alignment</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="modules">
+    <div class="container">
+        <h2>Core Training Modules</h2>
+        
+        <div class="module-grid">
+            <div class="module-card">
+                <h4>Advanced Reactor Considerations</h4>
+                <ul>
+                    <li>Risk-informed, performance-based approaches</li>
+                    <li>Policy statements on advanced reactors</li>
+                    <li>Licensing modernization initiatives</li>
+                    <li>Technology-inclusive regulatory pathways</li>
+                    <li>Section III Division 5 requirements</li>
+                </ul>
+            </div>
+            
+            <div class="module-card">
+                <h4>SMR & ASME SEC. III Division 5</h4>
+                <ul>
+                    <li>Creep-fatigue evaluation methods</li>
+                    <li>Inelastic analysis techniques</li>
+                    <li>Class A component design</li>
+                    <li>Code case application strategy</li>
+                    <li>SRP-0800 expectations for Div.5 components</li>
+                </ul>
+            </div>
+            
+            <div class="module-card">
+                <h4>LW-SMR & HT-SMR Safety</h4>
+                <ul>
+                    <li>Core safety margins</li>
+                    <li>Thermal-hydraulic accident analysis</li>
+                    <li>LOCA & severe accident mitigation</li>
+                    <li>Containment performance</li>
+                    <li>Long-term operation & license renewal</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="pra">
+    <div class="container">
+        <div class="pra-grid">
+            <div class="pra-content">
+                <h3>Probabilistic Risk Assessment (PRA)</h3>
+                <ul class="pra-list">
+                    <li>Level 1, 2 & 3 PRA fundamentals</li>
+                    <li>Risk-informed Technical Specifications</li>
+                    <li>Significance Determination Process (SDP)</li>
+                    <li>Integration of PRA into advanced reactor licensing</li>
+                </ul>
+            </div>
+            
+            <div class="pra-content">
+                <h3>Elevated Temperature Systems</h3>
+                <ul class="pra-list">
+                    <li>Training for Elevated Temperature Systems</li>
+                    <li>High-temperature materials behavior</li>
+                    <li>ASME Section III Division 5 applications</li>
+                    <li>Creep-fatigue analysis methods</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="audience">
+    <div class="container">
+        <h2>Who Should Attend?</h2>
+        
+        <div class="audience-grid">
+            <div class="audience-item">
+                <div class="audience-icon">👨‍🔧</div>
+                <h4>Reactor Design Engineers</h4>
+            </div>
+            <div class="audience-item">
+                <div class="audience-icon">📐</div>
+                <h4>Structural Analysts</h4>
+            </div>
+            <div class="audience-item">
+                <div class="audience-icon">📋</div>
+                <h4>Licensing Managers</h4>
+            </div>
+            <div class="audience-item">
+                <div class="audience-icon">🔍</div>
+                <h4>Authorized Nuclear Inspectors</h4>
+            </div>
+            <div class="audience-item">
+                <div class="audience-icon">⚙️</div>
+                <h4>Utility Engineers</h4>
+            </div>
+            <div class="audience-item">
+                <div class="audience-icon">✅</div>
+                <h4>QA/QC Personnel</h4>
+            </div>
+            <div class="audience-item">
+                <div class="audience-icon">📊</div>
+                <h4>PRA Specialists</h4>
+            </div>
+            <div class="audience-item">
+                <div class="audience-icon">📝</div>
+                <h4>Regulatory Affairs</h4>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="contact">
+    <div class="container">
+        <h2>Join the Nuclear Renaissance</h2>
+        
+        <div class="contact-info">
+            <p class="web">🌐 www.alphanumericsolutions.biz</p>
+            <p class="email">✉️ jay@alphanumericsolutions.biz</p>
+            <p>📞 (416) 888-6257</p>
+            <p style="margin-top: 30px; color: #ffd166; font-weight: bold; font-size: 1.3rem;">North America | Middle East | UK</p>
+        </div>
+    </div>
+</section>
+
+<!-- Alpha symbol at bottom right -->
+<section class="bottom-brand">
+    <img src="images/alpha.jpg" alt="Alpha Numeric Solutions">
+</section>
+
+<footer>
+    © 2026 Alpha Numeric Solutions. All rights reserved. | Advanced Nuclear Training Programs
+</footer>
+
+</body>
+</html>
